@@ -11,8 +11,8 @@
 ***
 ### Sentinel workflow
 1. Downloaders:
-> a. Google Earth Engine
-> b. Creodias 
+a. Google Earth Engine
+b. Creodias 
 ***
 
 
