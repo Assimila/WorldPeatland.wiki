@@ -1,5 +1,6 @@
-# WorldPeatland Bio-geophysical parameters MODIS data Workflow:
+# WorldPeatland Bio-geophysical parameters
 
+### MODIS workflow
 1.  Downloaders
 2. Create time series
 3. Apply QA settings
@@ -8,12 +9,10 @@
 6. Calculate climatology + anomalies 
 
 ***
-
-## 1. Downloaders
-1.a. MODIS Downloaders
-
-1.b. Sentinel Downloaders
- 
+### Sentinel workflow
+1. Downloaders:
+> a. Google Earth Engine
+> b. Creodias 
 ***
 
 
