@@ -1,8 +1,8 @@
 In the WorldPeatland code, there are two versions of the QA settings:
 
-a. QA_settings: This 'strict' option retains only the highest quality data, ensuring minimal contamination.
+1. QA_settings: This 'strict' option retains only the highest quality data, ensuring minimal contamination.
 
-b. QA_settings_v1: This less restrictive option allows for some cloud contamination in the images. It provides more timesteps, which might include non-contaminated pixels that can be useful, particularly in very cloudy areas.
+2. QA_settings_v1: This less restrictive option allows for some cloud contamination in the images. It provides more timesteps, which might include non-contaminated pixels that can be useful, particularly in very cloudy areas.
 
 You can customize your own QA settings by creating a folder that contains separate JSON files for each QA setting, organized by data product. To do this, follow these steps:
 
