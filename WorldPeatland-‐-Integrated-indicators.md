@@ -11,7 +11,7 @@ The WorldPeatland Integrated Indicators will consolidate data from key variables
 3. **Vegetation bio-geophysical parameters**
    - Land Surface Temperature ($LST_{\text{1D}}$) at 1km with daily temporal resolution. Time period 2013-06 - 2023-06
    - Enhance Vegetation Index ($EVI_{\text{16D}}$) at 1km with 16-day temporal resolution. Time period 2013-06 - 2023-06
-   - Leaf Area Index and Fraction and Fraction of Absorbed Photosynthetically Active Radiation ($LAI_{\text{8D}}$) / ($FAPAR_{\text{8D}}$) at 500m with 8-day temporal resolution. Time period 2013-06 - 2023-06
+   - Leaf Area Index and Fraction of Absorbed Photosynthetically Active Radiation ($LAI_{\text{8D}}$) / ($FAPAR_{\text{8D}}$) at 500m with 8-day temporal resolution. Time period 2013-06 - 2023-06
    - Albedo ($A_{\text{16D}}$) at 500m with daily temporal resolution. Time period 2013-06 - 2023-06
    - Net evapotranspiration ($ET_{\text{8D}}$) at 500m with 8-day temporal resolution. Time period 2013-06 - 2023-06
    - Burned area ($BA_{\text{1Y}}$) at 500m produced annually. Time period 2013-06 - 2023-06
