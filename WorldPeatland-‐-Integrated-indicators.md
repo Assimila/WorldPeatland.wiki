@@ -18,6 +18,15 @@ The WorldPeatland Integrated Indicators will consolidate data from key variables
    - SAR cross-polarisation ratio ($CR_{\text{12D}}$) at 10m with 12-day temporal resolution. Time period 2016-01 - 2023-03
    - Sentinel-2 ($LAI_{\text{10D}}$) / ($FAPAR_{\text{10D}}$) at 20m with 10-day temporal resolution. Time period 2017-01 - 2023-12
 
+
+### Data Pre-processing
+
+1. **Spatial and Temporal Alignment**:
+   - Ensure that all data sets are spatially aligned (same grid or region) and temporally consistent (same time period). The baseline spatial resolution and coordinate reference system (CRS) to be used is the corresponding UTM zone for every site at 20m pixel size.
+
+   **All datasets should be reprojected/subsetted to match that grid/resolution.**
+
+### Per-time step indicator
 For every variable standardise anomalies should be created. To calculate the standardised anomaly for a specific observation $(x)$ of a variable:
 
 $\[
@@ -41,10 +50,14 @@ $\[
 WPII = \\mu( WL_{\text{z}} + GD_{\text{z}} + VBGP_{\text{z}} )
 \]$
 
-### Data Pre-processing
+### Multi-temporal indicator
 
-1. **Spatial and Temporal Alignment**:
-   - Ensure that all data sets are spatially aligned (same grid or region) and temporally consistent (same time period). The baseline spatial resolution and coordinate reference system (CRS) to be used is the corresponding UTM zone for every site at 20m pixel size.
+To obtain an indicator that combines the temporal trends of individual variables into a single indicators, it is possible to categorise each variable’s trend (e.g., increasing, decreasing, stable)
 
-   **All datasets should be reprojected/subsetted to match that grid/resolution.**
+Increasing = +1
+Stable = 0
+Decreasing = -1
 
+then set some trend scores by defining some weights for each variable
+
+then apply the defined rules to combine trend scores from each variable...
