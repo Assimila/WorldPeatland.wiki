@@ -18,9 +18,12 @@ Clone the designated working branch <insert name of the final branch> from the [
 FYI do not skip this step, a shapefile with an exact delineation polygon with an outline of peat extent will not work to process and create the vegetation data. You need to create a bounding box over the area, thus this polygon (square, rectangle) can contain peat and non-peat areas.
 
 Follow these steps to create your input peatland site to generate the vegetation parameters:
-1.1. Use [geojson.io](https://geojson.io/#map=2/0/20) to create a closed polygon (not lines) or a bounding box outlining your peatland site. You can do that by using the 'Draw Rectangular polygon (r)' from the tool bar on the left of the map. Now you have the coordinates of you bounding box. 
-1.2. You now need to input attributes to your bounding box.
+
+1. 1. Use [geojson.io](https://geojson.io/#map=2/0/20) to create a closed polygon (not lines) or a bounding box outlining your peatland site. You can do that by using the 'Draw Rectangular polygon (r)' from the tool bar on the left of the map. Now you have the coordinates of you bounding box. 
+
+1. 2. You now need to input attributes to your bounding box.
 Go to the 'Table' section and insert a new column for each of these points below:
 * one column called: 'site_area' (please use the exact names of the columns) and then write under this column the name of your site (do not include any white spaces in the name of your site). 
 * 'country' this column is used to download VIIRS data follow the same country nomenclature VIIRS uses 
-1.3. Save your bounding box as a GeoJSON file.
+
+1. 3. Save your bounding box as a GeoJSON file.
