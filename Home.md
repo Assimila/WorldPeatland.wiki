@@ -27,3 +27,5 @@ Go to the 'Table' section and insert a new column for each of these points below
 * 'country' this column is used to download VIIRS data follow the same country nomenclature VIIRS uses 
 
 . iii. Save your bounding box as a GeoJSON file.
+
+6. Go to  WorldPeatland Workflow [WorldPeatland Workflow](https://github.com/Assimila/WorldPeatland/wiki/WorldPeatland-Workflow) to start generating the vegetation parameters
