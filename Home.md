@@ -2,18 +2,25 @@
 If you've arrived here, it means you want to create BioGeoPhysical vegetation parameters for a peatland site. These parameters are one of the key component of the WorldPeatland Health Indicator.
 
 ## Steps to Get Started:
-1. Set Up the Python Environment
+### 1. Set Up the Python Environment
 Ensure you install and configure the same Python environment required for the project. Refer to the installation guide for details.
-1. Download the Working Branch
+
+### 1. Download the Working Branch
 Clone the designated working branch <insert name of the final branch> from the [WorldPeatland GitHub repository](https://github.com/WorldPeatland).
 
-Authenticate with Google Earth Engine
-If Google Earth Engine authentication is required, verify whether your WorldPeatland login credentials already provide access. Follow the authentication steps if necessary.
+### 1. Authenticate with Google Earth Engine
+<Is there a need to authenticate if we have WorldPeatland credentiels?>
 
-Access to CreoDIAS VM
-Confirm if access to the CreoDIAS Virtual Machine (VM) is available for generating Sentinel-2 BioGeoPhysical vegetation (BGPV) parameters. Contact the project administrator if you need further assistance.
+### 1. Access to CreoDIAS VM
+< Do user have access to creodias vm to generate sentinel2 BGPV params? >
 
-Create a GeoJSON File for Your Peatland Site
-Use [geojson.io](https://geojson.io/#map=2/0/20) to create a closed polygon (not lines) outlining your peatland site. Save your work as a GeoJSON file.
+### 1. Create a GeoJSON File for Your Peatland Site
+FYI do not skip this step, a shapefile with an exact delineation polygon with an outline of peat extent will not work to process and create the vegetation data. You need to create a bounding box over the area, thus this polygon (square, rectangle) can contain peat and non-peat areas.
 
-For more details on creating a peatland site, refer to the Create Site section of this wiki.
+Follow these steps to create your input peatland site to generate the vegetation parameters:
+1. 1. Use [geojson.io](https://geojson.io/#map=2/0/20) to create a closed polygon (not lines) or a bounding box outlining your peatland site. You can do that by using the 'Draw Rectangular polygon (r)' from the tool bar on the left of the map. Now you have the coordinates of you bounding box. 
+1.1. You now need to input attributes to your bounding box.
+Go to the 'Table' section and insert a new column for each of these points below:
+* one column called: 'site_area' (please use the exact names of the columns) and then write under this column the name of your site (do not include any white spaces in the name of your site). 
+* 
+1. 1. Save your work as a GeoJSON file.
