@@ -30,7 +30,7 @@ git checkout -b operation origin/operation
 cd ..
 git clone git@github.com:GerardoLopez/TATSSI.git
 cd TATSSI
-git checkout ???
+git checkout -b worldpeatland origin/tatssi_worldpeatland
 ```
 
 ### 3. Set Up the Python Environment
