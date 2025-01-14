@@ -22,7 +22,7 @@ mkdir ~/code
 ### 2. Clone repositories
 
 ```bash
-cd code
+cd ~/code
 git clone git@github.com:Assimila/WorldPeatland.git
 cd WorldPeatland
 git checkout -b operation origin/operation
