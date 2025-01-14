@@ -1,19 +1,19 @@
 # WorldPeatland Bio-geophysical parameters
 
-To generate WorldPeatland BioGeoPhysical Vegetation parameters, from now on referred to as BGPV params, you can follow the stepped approach below.
+To generate WorldPeatland BioGeoPhysical Vegetation parameters, from now on referred to as BGPV params, you can follow the steps below.
 The BGPV params are based on two different data sources with different spatial resolution and for a different time period. BGVP params generated from [MODIS](https://modis.gsfc.nasa.gov/data/) and/or from [Sentinel](https://sentinels.copernicus.eu/web/sentinel/home) data. 
 
 ### Coarse resolution - MODIS workflow
-
 
 1.  Output Directory
 
 Start by creating an output directory - a directory to save the data generated in.
 
-2. Template config 
+2. Template config
 
-There is a template config file: this config as its name indicates is a template that the code will use to create a site specific template for your specific file and will then refer to the site specific config file to check data catalogue, and the start and end date of the time period you want to generate data for. 
-The template is set by default to process the time period of 10 years when the MODIS data is first available. You can change the dates in the config before starting any of the below steps. But after you start your downloaders do not edit the site specific config. 
+There is a template configuration file `WorldPeatland/code/template_config.yml` which governs which data to fetch and process for any given site. To add a new site we use the template config to generate a site specific config.
+
+By default we process a time period of 10 years from 2013 to 2023. You may wish to edit `start_date` and `end_date` in the template config. Do this before running any downloaders. Do not edit the generated site specific config. 
 
 3. Downloaders
 
