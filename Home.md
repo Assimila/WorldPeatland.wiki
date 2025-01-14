@@ -1,7 +1,32 @@
 # Welcome to the WorldPeatland Wiki!
+
 If you've arrived here, it means you want to create BioGeoPhysical vegetation parameters for a peatland site. These parameters are one of the key component of the WorldPeatland Health Indicator.
 
+## Prerequisites
+
+1. A virtual machine running on Creodias, to access the EODATA archive
+2. Google Earth Engine account
+3. 
+
 ## Steps to Get Started:
+
+### 1. Create directories
+
+for data and code as you see fit, e.g.
+
+```bash
+mkdir ~/data
+mkdir ~/code
+```
+
+### 2. Clone repositories
+
+```bash
+cd code
+git clone git@github.com:Assimila/WorldPeatland.git
+git clone git@github.com:GerardoLopez/TATSSI.git
+```
+
 ### 1. Set Up the Python Environment
 Ensure you install and configure the same Python environment required for the project. Refer to the installation guide for details.
 
