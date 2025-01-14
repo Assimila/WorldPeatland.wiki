@@ -5,6 +5,7 @@ If you've arrived here, it means you want to create BioGeoPhysical vegetation pa
 ## Prerequisites
 
 1. A virtual machine running on Creodias, to access the EODATA archive
+    * anaconda or miniconda installed
 2. Google Earth Engine account
 3. 
 
@@ -32,7 +33,8 @@ cd TATSSI
 git checkout ???
 ```
 
-### 1. Set Up the Python Environment
+### 3. Set Up the Python Environment
+
 Ensure you install and configure the same Python environment required for the project. Refer to the installation guide for details.
 
 ### 2. Download the Working Branch
