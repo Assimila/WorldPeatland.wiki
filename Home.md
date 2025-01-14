@@ -40,6 +40,12 @@ conda create --name worldpeatland --file ~/code/WorldPeatland/code/requirements.
 conda activate worldpeatland
 ```
 
+### 4. Store your credentials on disk
+
+...
+
+---
+
 ### 2. Download the Working Branch
 Clone the designated working branch <insert name of the final branch>.
 
