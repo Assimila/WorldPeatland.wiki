@@ -44,6 +44,10 @@ conda activate worldpeatland
 
 ...
 
+### 5. Proceed to workflow
+
+Proceed to [workflow](../WorldPeatland-Workflow)
+
 ---
 
 ### 2. Download the Working Branch
