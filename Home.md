@@ -35,7 +35,10 @@ git checkout ???
 
 ### 3. Set Up the Python Environment
 
-Ensure you install and configure the same Python environment required for the project. Refer to the installation guide for details.
+```bash
+conda create --name worldpeatland --file ~/code/WorldPeatland/code/requirements.txt
+conda activate worldpeatland
+```
 
 ### 2. Download the Working Branch
 Clone the designated working branch <insert name of the final branch>.
