@@ -20,7 +20,7 @@ The template is set by default to process the time period of 10 years when the M
 This step will download all the MODIS data needed to generate the coarse resolution BGPV params. 
 Downloaders could take a couple of days to run, thus it is best to run it in the background to avoid breaking the workflow:
 
-nohup python -m downloader_wp_test [path to the geojson you previously created] [Root data directory] > [path to the log file to insert all loggings] &
+`nohup python -m downloader_wp_test [path to the geojson you previously created] [Root data directory] > [path to the log file to insert all loggings] &`
 
 The downloader will automatically create a site specific output directory inside the output directory path.
 
