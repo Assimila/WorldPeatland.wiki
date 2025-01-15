@@ -7,7 +7,8 @@ If you've arrived here, it means you want to create BioGeoPhysical vegetation pa
 1. A virtual machine running on Creodias, to access the EODATA archive
     * anaconda or miniconda installed
 2. Google Earth Engine account
-3. 
+3. Earth Data account 
+Here is the [link](https://urs.earthdata.nasa.gov/users/new)to create your Earth Data (LPDACC) account to be able to download MODIS data. 
 
 ## Steps to Get Started:
 
@@ -42,7 +43,6 @@ conda activate worldpeatland
 
 ### 4. Store your credentials on disk
 
-...
 
 ### 5. Proceed to workflow
 
