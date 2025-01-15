@@ -8,7 +8,8 @@ If you've arrived here, it means you want to create BioGeoPhysical vegetation pa
     * anaconda or miniconda installed
 2. Google Earth Engine account
 3. Earth Data account 
-Here is the [link](https://urs.earthdata.nasa.gov/users/new)to create your Earth Data (LPDACC) account to be able to download MODIS data. 
+
+Here is the [link](https://urs.earthdata.nasa.gov/users/new) to create your Earth Data (LPDACC) account to be able to download MODIS data. 
 
 ## Steps to Get Started:
 
