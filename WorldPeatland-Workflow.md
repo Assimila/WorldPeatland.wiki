@@ -8,6 +8,7 @@ The BGPV params are based on two different data sources with different spatial r
 1.  Output Directory
 
 Start by creating an output directory - a directory to save the data generated in.
+Add the path to the root data directory in settings.py
 
 2. Template config
 
@@ -20,32 +21,41 @@ By default we process a time period of 10 years from 2013 to 2023. You may wish 
 This step will download all the MODIS data needed to generate the coarse resolution BGPV params. 
 Downloaders could take a couple of days to run, thus it is best to run it in the background to avoid breaking the workflow:
 
-`nohup python -m downloader_wp_test [path to the geojson you previously created] [Root data directory] > [path to the log file to insert all loggings] &`
+```bash
+nohup python -m downloader_wp_test > [path to the log file to insert all loggings] &
+```
 
-The downloader will automatically create a site specific output directory inside the output directory path.
+The downloader will automatically create a site specific root data directory inside the root data directory you specified in your settings.py.
 
 4. Create time series
 
 This step will create the time series for all the datasets downloaded:
-python -m ts_generator_wp <site specific output path> <path to same site specific geojson file used in downloaders>
+
+```bash
+python -m ts_generator_wp [site specific root data directory]
+```
 
 5. Apply QA settings
 
-python apply_qa.py <site specific output path>
-
+```bash
+python apply_qa.py [site specific root data directory]
+```
 6. Smoothing 
 
-python smoothing.py <site specific output path>
+```bash
+python smoothing.py [site specific root data directory]
+```
 
 7. Descaling and/or detrending
 
 This script will descale the data and if you add argument false: the data will not be detrended
 if you input a True the data will be detrended meaning seasonal trends will be remove. 
 
-python pixel_ts.py <site specific output path> False 
+```bash
+python pixel_ts.py [site specific root data directory] False 
+```
 
-
-And now you should have a geotif file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
+And now you should have a geotiff file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
 
 ***
 ### Sentinel workflow
