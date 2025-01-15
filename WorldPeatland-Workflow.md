@@ -25,7 +25,15 @@ Downloaders could take a couple of days to run, thus it is best to run it in the
 nohup python -m downloader_wp_test > [path to the log file to insert all loggings] &
 ```
 
-The downloader will automatically create a site specific root data directory inside the root data directory you specified in your settings.py.
+The downloader will automatically create a site-specific root data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
+You will need to use this site-specific root data directory in later steps.
+
+Example:
+
+> Suppose you set `ROOT_DATA_DIR = '/WorldPeatlands_outputs/'` in your `settings.py`.
+> If the name of your peatland site in the geojson file is `site_area = Degero`, the downloader will automatically create the directory:
+`/WorldPeatlands_outputs/Degero`
+> Use this directory `/WorldPeatlands_outputs/Degero` as the site-specific root data directory in the following steps.
 
 4. Create time series
 
