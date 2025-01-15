@@ -55,12 +55,6 @@ Store your Earth Data username and password in a json file similar to the exampl
 ```
 Then add the path to your credential json into settings.py under the variable named: 'EARTH_DATA_CRED'
 
-### 5. Proceed to workflow
-
-Proceed to [workflow](./WorldPeatland-Workflow)
-
----
-
 ### 5. Create a GeoJSON File for Your Peatland Site
 FYI do not skip this step, a shapefile with an exact delineation polygon with an outline of peat extent will not work to process and create the vegetation data. You need to create a bounding box over the area, thus this polygon (square, rectangle) can contain peat and non-peat areas.
 
@@ -75,4 +69,6 @@ Go to the 'Table' section and insert a new column for each of these points below
 
 . iii. Save your bounding box as a GeoJSON file.
 
-6. Go to  WorldPeatland Workflow [WorldPeatland Workflow](https://github.com/Assimila/WorldPeatland/wiki/WorldPeatland-Workflow) to start generating the vegetation parameters
+### 6. Proceed to workflow
+
+Proceed to [workflow](./WorldPeatland-Workflow).
