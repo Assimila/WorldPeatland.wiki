@@ -22,7 +22,7 @@ This step will download all the MODIS data needed to generate the coarse resolut
 Downloaders could take a couple of days to run, thus it is best to run it in the background to avoid breaking the workflow:
 
 ```bash
-nohup python -m downloader_wp_test > [path to the log file to insert all loggings] &
+nohup python -m download_modis> [path to the log file to insert all loggings] &
 ```
 
 The downloader will automatically create a site-specific root data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
