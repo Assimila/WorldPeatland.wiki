@@ -69,6 +69,53 @@ Go to the 'Table' section and insert a new column for each of these points below
 
 . iii. Save your bounding box as a GeoJSON file.
 
+i.e. This is an example geojson site:
+
+```bash
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "site_area": "Degero",
+        "country": "Sweden",
+        "biome": "boreal",
+        "site_condition": "natural peatlands",
+        "main_vegetation": "fen "
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              19.4425930710917,
+              64.2372650939366
+            ],
+            [
+              19.6938818612982,
+              64.2355569375077
+            ],
+            [
+              19.6956374665168,
+              64.0871845721421
+            ],
+            [
+              19.4433997005164,
+              64.0867100842452
+            ],
+            [
+              19.4425930710917,
+              64.2372650939366
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    }
+  ]
+}
+```
+
 ### 6. Proceed to workflow
 
 Proceed to [workflow](./WorldPeatland-Workflow).
