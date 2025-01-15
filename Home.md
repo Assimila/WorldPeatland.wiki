@@ -43,21 +43,22 @@ conda activate worldpeatland
 
 ### 4. Store your credentials on disk
 
+Store your Earth Data username and password in a json file similar to the example below. 
+```bash
+}
+        "url": "https://e4ftl01.cr.usgs.gov/",
+        "username": "fill in with your username",
+        "password": "fill in with your password"
+
+}
+```
+Then add the path to your credential json into settings.py under the variable named: 'EARTH_DATA_CRED'
 
 ### 5. Proceed to workflow
 
 Proceed to [workflow](./WorldPeatland-Workflow)
 
 ---
-
-### 2. Download the Working Branch
-Clone the designated working branch <insert name of the final branch>.
-
-### 3. Authenticate with Google Earth Engine
-<Is there a need to authenticate if we have WorldPeatland credentiels?>
-
-### 4. Access to CreoDIAS VM
-< Do user have access to creodias vm to generate sentinel2 BGPV params? >
 
 ### 5. Create a GeoJSON File for Your Peatland Site
 FYI do not skip this step, a shapefile with an exact delineation polygon with an outline of peat extent will not work to process and create the vegetation data. You need to create a bounding box over the area, thus this polygon (square, rectangle) can contain peat and non-peat areas.
