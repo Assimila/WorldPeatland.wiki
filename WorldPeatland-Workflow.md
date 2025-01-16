@@ -17,7 +17,7 @@ This step will download all the MODIS data needed to generate the coarse resolut
 Downloaders could take a couple of days to run, thus it is best to run it in the background to avoid breaking the workflow:
 
 ```bash
-nohup python -m download_modis > [path to the log file] &
+nohup python -m download_modis [path to site specific geojson]> [path to the log file] &
 ```
 
 **Q: what should be my current working directory?**
@@ -39,7 +39,7 @@ Example:
 This step will create the time series for all the datasets downloaded:
 
 ```bash
-python -m ts_generator_wp [site specific root data directory]
+python -m ts_generator_wp [site specific root data directory] [path to site specific geojson]
 ```
 
 5. Apply QA settings
