@@ -51,8 +51,8 @@ Store your Earth Data username and password in a json file similar to the exampl
 ```
 {
     "url": "https://e4ftl01.cr.usgs.gov/",
-    "username": "fill in with your username",
-    "password": "fill in with your password"
+    "username": "<username>",
+    "password": "<password>"
 }
 ```
 Then add the path to your credential json into `settings.py` under the variable named: `EARTH_DATA_CRED`
