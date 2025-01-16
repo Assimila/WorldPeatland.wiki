@@ -43,7 +43,7 @@ cd ..
 ```bash
 cd ~/code
 cd WorldPeatland
-conda env create -f worldpeatland_environment.yml
+conda create --name worldpeatland --file worldpeatland-explicit-environment.txt
 conda activate worldpeatland
 ```
 
