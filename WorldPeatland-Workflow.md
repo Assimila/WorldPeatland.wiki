@@ -20,9 +20,9 @@ Downloaders could take a couple of days to run, thus it is best to run it in the
 nohup python -m download_modis > [path to the log file] &
 ```
 
-Q: what should be my current working directory?
+**Q: what should be my current working directory?**
 
-Q: does this download all data for all sites? or just a single site? how to control this?
+**Q: does this download all data for all sites? or just a single site? how to control this?**
 
 The downloader will automatically create a site-specific data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
 You will need to use this site-specific root data directory in later steps.
