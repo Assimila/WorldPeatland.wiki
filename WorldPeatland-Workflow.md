@@ -3,29 +3,28 @@
 To generate WorldPeatland BioGeoPhysical Vegetation parameters, from now on referred to as BGPV params, you can follow the steps below.
 The BGPV params are based on two different data sources with different spatial resolution and for a different time period. BGVP params generated from [MODIS](https://modis.gsfc.nasa.gov/data/) and/or from [Sentinel](https://sentinels.copernicus.eu/web/sentinel/home) data. 
 
-### Coarse resolution - MODIS workflow
+## Coarse resolution - MODIS workflow
 
-1.  Output Directory
-
-Start by creating an output directory - a directory to save the data generated in.
-Add the path to the root data directory in settings.py
-
-2. Template config
+### 1. Template config
 
 There is a template configuration file `WorldPeatland/code/template_config.yml` which governs which data to fetch and process for any given site. To add a new site we use the template config to generate a site specific config.
 
 By default we process a time period of 10 years from 2013 to 2023. You may wish to edit `start_date` and `end_date` in the template config. Do this before running any downloaders. Do not edit the generated site specific config. 
 
-3. Downloaders
+### 2. Downloaders
 
 This step will download all the MODIS data needed to generate the coarse resolution BGPV params. 
 Downloaders could take a couple of days to run, thus it is best to run it in the background to avoid breaking the workflow:
 
 ```bash
-nohup python -m download_modis> [path to the log file to insert all loggings] &
+nohup python -m download_modis > [path to the log file] &
 ```
 
-The downloader will automatically create a site-specific root data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
+Q: what should be my current working directory?
+
+Q: does this download all data for all sites? or just a single site? how to control this?
+
+The downloader will automatically create a site-specific data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
 You will need to use this site-specific root data directory in later steps.
 
 Example:
@@ -68,10 +67,12 @@ python pixel_ts.py [site specific root data directory] False
 And now you should have a geotiff file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
 
 ***
-### Sentinel workflow
-1. Downloaders:
+
+## Sentinel workflow
+
+### 1. Downloaders:
+
  - Google Earth Engine
  - Creodias 
-***
 
 
