@@ -7,7 +7,7 @@ The BGPV params are based on two different data sources with different spatial r
 
 ### 1. Template config
 
-There is a template configuration file `WorldPeatland/code/template_config.yml` which governs which data to fetch and process for any given site. To add a new site we use the template config to generate a site specific config.
+There is a template configuration file `WorldPeatland/code/template_config.yml` which governs which data to fetch and process by default for any given site. To add a new site we use the template config to generate a site specific config.
 
 By default we process a time period of 10 years from 2013 to 2023. You may wish to edit `start_date` and `end_date` in the template config. Do this before running any downloaders. Do not edit the generated site specific config. 
 
