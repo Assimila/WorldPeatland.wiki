@@ -74,7 +74,7 @@ Create a geojson file to describe each site of interest. This defines the geospa
   Do not include any white spaces in the name of your site.
  
 * Add another property `country`, which is used to download VIIRS.
-  The value of this property should follow the [nomenclature](https://firms.modaps.eosdis.nasa.gov/api/countries/) the VIIRS uses.
+  The value of this property should follow the [name nomenclature](https://firms.modaps.eosdis.nasa.gov/api/countries/) that VIIRS uses.
 
 * Save as a GeoJSON file.
 
