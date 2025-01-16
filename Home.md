@@ -10,7 +10,7 @@ If you've arrived here, it means you want to create BioGeoPhysical vegetation pa
    * Here is the [link](https://urs.earthdata.nasa.gov/users/new) to create your Earth Data (LPDACC) account to be able to download MODIS data. 
 3. Google Earth Engine account
    * you will need a google account associated with a google cloud project that has the Earth Engine API enabled.
-     more details can be found [here](https://developers.google.com/earth-engine/guides/access).
+     see [this link](https://developers.google.com/earth-engine/guides/access) for further information.
 
 ## Steps to Get Started:
 
