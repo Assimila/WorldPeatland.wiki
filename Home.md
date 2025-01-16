@@ -47,7 +47,7 @@ conda env create -f worldpeatland_environment.yml
 conda activate worldpeatland
 ```
 
-### 4. Store your credentials on disk
+### 4. Store your Earth Data credentials
 
 Store your Earth Data username and password in a json file similar to the example below. 
 ```
@@ -57,25 +57,30 @@ Store your Earth Data username and password in a json file similar to the exampl
     "password": "<password>"
 }
 ```
-Then add the path to your credential json into `settings.py` under the variable named: `EARTH_DATA_CRED`
 
-### 5. Create a GeoJSON File for Your Peatland Site
-FYI do not skip this step, a shapefile with an exact delineation polygon with an outline of peat extent will not work to process and create the vegetation data. You need to create a bounding box over the area, thus this polygon (square, rectangle) can contain peat and non-peat areas.
+Then add the path to your credential json into `WorldPeatland/settings.py` under the variable named: `EARTH_DATA_CRED`
 
-Follow these steps to create your input peatland site to generate the vegetation parameters:
+### 5. Store your Google Earth Engine credentials
 
-. i. Use [geojson.io](https://geojson.io/#map=2/0/20) to create a closed polygon (not lines) or a bounding box outlining your peatland site. You can do that by using the 'Draw Rectangular polygon (r)' from the tool bar on the left of the map. Now you have the coordinates of you bounding box. 
+???
 
-. ii. You now need to input attributes to your bounding box.
-Go to the 'Table' section and insert a new column for each of these points below:
-* one column called: 'site_area' (please use the exact names of the columns) and then write under this column the name of your site (do not include any white spaces in the name of your site). 
-* 'country' this column is used to download VIIRS data follow the same country nomenclature VIIRS uses 
+### 6. Define sites
 
-. iii. Save your bounding box as a GeoJSON file.
+Create a geojson file to describe each site of interest. This defines the geospatial bounding box for data, site name, and country.
 
-i.e. This is an example geojson site:
+* Use [geojson.io](https://geojson.io/) to create a closed polygon (not lines) or a bounding box outlining your peatland site. You can do that by using the 'Draw Rectangular polygon (r)' from the tool bar on the left of the map. Now you have the coordinates of you bounding box. 
 
-```bash
+* To name the site, add a property `site_area`.
+  Do not include any white spaces in the name of your site.
+ 
+* Add another property `country`, which is used to download VIIRS.
+  The value of this property should follow the [nomenclature](https://firms.modaps.eosdis.nasa.gov/api/countries/) the VIIRS uses.
+
+* Save as a GeoJSON file.
+
+For example:
+
+```
 {
   "type": "FeatureCollection",
   "features": [
@@ -83,10 +88,7 @@ i.e. This is an example geojson site:
       "type": "Feature",
       "properties": {
         "site_area": "Degero",
-        "country": "Sweden",
-        "biome": "boreal",
-        "site_condition": "natural peatlands",
-        "main_vegetation": "fen "
+        "country": "Sweden"
       },
       "geometry": {
         "coordinates": [
