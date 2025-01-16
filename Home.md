@@ -6,10 +6,11 @@ If you've arrived here, it means you want to create BioGeoPhysical vegetation pa
 
 1. A virtual machine running on Creodias, to access the EODATA archive
     * anaconda or miniconda installed
-2. Google Earth Engine account
-    * Here is the [link](https://code.earthengine.google.com/register) to create your Google Earth Engine account, you can create the free of charge individual one if not associated with a commercial business account.
-3. Earth Data account 
+2. Earth Data account 
    * Here is the [link](https://urs.earthdata.nasa.gov/users/new) to create your Earth Data (LPDACC) account to be able to download MODIS data. 
+3. Google Earth Engine account
+   * you will need a google account associated with a google cloud project that has the Earth Engine API enabled.
+     more details can be found [here](https://developers.google.com/earth-engine/guides/access).
 
 ## Steps to Get Started:
 
@@ -66,7 +67,13 @@ Edit `WorldPeatland/settings.py` to specify paths to your root data directory an
 * Set `ROOT_DATA_DIR` to point to your `root data directory`.
 * Set `EARTH_DATA_CRED` to point to the file containing your Earth Data credentials.
 
-### 6. Define sites
+### 6. configure google earth engine credentials
+
+* run `earthengine authenticate` and follow the prompts.
+* check the credential file has been created `~/.config/earthengine/credentials`
+* run `earthengine set_project <project_name>`
+
+### 7. Define sites
 
 Create a geojson file to describe each site of interest. This defines the geospatial bounding box for data, site name, and country.
 
@@ -124,6 +131,6 @@ For example:
 }
 ```
 
-### 7. Proceed to workflow
+### 8. Proceed to workflow
 
 Proceed to [workflow](./WorldPeatland-Workflow).
