@@ -71,7 +71,7 @@ Edit `WorldPeatland/settings.py` to specify paths to your root data directory an
 * Set `EARTH_DATA_CRED` to point to the file containing your Earth Data credentials.
 * Set `???` to point to the file containing your Google Earth Engine credentials
 
-### 6. Define sites
+### 7. Define sites
 
 Create a geojson file to describe each site of interest. This defines the geospatial bounding box for data, site name, and country.
 
@@ -129,6 +129,6 @@ For example:
 }
 ```
 
-### 6. Proceed to workflow
+### 8. Proceed to workflow
 
 Proceed to [workflow](./WorldPeatland-Workflow).
