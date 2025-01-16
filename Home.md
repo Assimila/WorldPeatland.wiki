@@ -22,6 +22,8 @@ mkdir ~/data
 mkdir ~/code
 ```
 
+These directories are referred to as `root data directory` and `code directory`.
+
 ### 2. Clone repositories
 
 ```bash
