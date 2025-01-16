@@ -49,7 +49,8 @@ conda activate worldpeatland
 
 ### 4. Store your Earth Data credentials
 
-Store your Earth Data username and password in a json file similar to the example below. 
+Store your Earth Data username and password in a json file similar to the example below.
+
 ```
 {
     "url": "https://e4ftl01.cr.usgs.gov/",
@@ -58,11 +59,17 @@ Store your Earth Data username and password in a json file similar to the exampl
 }
 ```
 
-Then add the path to your credential json into `WorldPeatland/settings.py` under the variable named: `EARTH_DATA_CRED`
-
 ### 5. Store your Google Earth Engine credentials
 
 ???
+
+### 6. Save settings
+
+Edit `WorldPeatland/settings.py` to specify paths to your root data directory and credentials.
+
+* Set `ROOT_DATA_DIR` to point to your `root data directory`.
+* Set `EARTH_DATA_CRED` to point to the file containing your Earth Data credentials.
+* Set `???` to point to the file containing your Google Earth Engine credentials
 
 ### 6. Define sites
 
