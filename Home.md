@@ -33,27 +33,29 @@ cd ..
 git clone git@github.com:GerardoLopez/TATSSI.git
 cd TATSSI
 git checkout -b worldpeatland origin/tatssi_worldpeatland
+cd ..
 ```
 
 ### 3. Set Up the Python Environment
 
 ```bash
-conda create --name worldpeatland --file ~/code/WorldPeatland/code/requirements.txt
+cd ~/code
+cd WorldPeatland
+conda env create -f worldpeatland_environment.yml
 conda activate worldpeatland
 ```
 
 ### 4. Store your credentials on disk
 
 Store your Earth Data username and password in a json file similar to the example below. 
-```bash
-}
-        "url": "https://e4ftl01.cr.usgs.gov/",
-        "username": "fill in with your username",
-        "password": "fill in with your password"
-
+```
+{
+    "url": "https://e4ftl01.cr.usgs.gov/",
+    "username": "fill in with your username",
+    "password": "fill in with your password"
 }
 ```
-Then add the path to your credential json into settings.py under the variable named: 'EARTH_DATA_CRED'
+Then add the path to your credential json into `settings.py` under the variable named: `EARTH_DATA_CRED`
 
 ### 5. Create a GeoJSON File for Your Peatland Site
 FYI do not skip this step, a shapefile with an exact delineation polygon with an outline of peat extent will not work to process and create the vegetation data. You need to create a bounding box over the area, thus this polygon (square, rectangle) can contain peat and non-peat areas.
