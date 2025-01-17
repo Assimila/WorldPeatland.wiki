@@ -27,16 +27,31 @@ where site-geojson is the path to the geojson file which defines your site of in
 The downloader will create a site-specific data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
 You will need to use this site-specific root data directory in later steps.
 
-After running, your 
+After running, your `ROOT_DATA_DIR` should have the following structure
 
 ```
+├── <site>
+│   ├── MODIS
+│   │   ├── <product>
+│   │   │   └── <tile>
+│   │   │       ├── <symlink to raw_tiles>
+│   │   │       └── ...
+│   │   └── ...
+│   └── <site>_config.yml
+└── raw_tiles
+    └── MODIS
+        ├── <product>
+        │   └── <tile>
+        │       ├── <data>.hdf
+        │       └── ...
+        └── ...
+```
 
-Example:
+The file `<site>_config.yml` is the site specific config, generated from the template config.
 
-> Suppose you set `ROOT_DATA_DIR = '/WorldPeatlands_outputs/'` in your `settings.py`.
-> If the name of your peatland site in the geojson file is `site_area = Degero`, the downloader will automatically create the directory:
-`/WorldPeatlands_outputs/Degero`
-> Use this directory `/WorldPeatlands_outputs/Degero` as the site-specific root data directory in the following steps.
+We store the modis data in `raw_tiles` directory so that it can be shared across multiple sites.
+
+---
 
 4. Create time series
 
