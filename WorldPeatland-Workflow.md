@@ -14,17 +14,17 @@ By default we process a time period of 10 years from 2013 to 2023. You may wish 
 ### 2. Downloaders
 
 This step will download all the MODIS data needed to generate the coarse resolution BGPV params. 
-Downloaders could take a couple of days to run, thus it is best to run it in the background to avoid breaking the workflow:
+Downloaders could take a couple of days to run, thus it is best to run it in the background (with [nohup](https://linux.die.net/man/1/nohup) or [screen](https://linux.die.net/man/1/screen)) to avoid breaking the workflow.
+
+Navigate to your code directory and run
 
 ```bash
-nohup python -m WorldPeatland.code.download_modis [path to site specific geojson]> [path to the log file] &
+python -m WorldPeatland.code.download_modis <site-geojson>
 ```
 
-**Q: what should be my current working directory?**
+where site-geojson is the path to the geojson file which defines your site of interest.
 
-**Q: does this download all data for all sites? or just a single site? how to control this?**
-
-The downloader will automatically create a site-specific data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
+The downloader will create a site-specific data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
 You will need to use this site-specific root data directory in later steps.
 
 Example:
