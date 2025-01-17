@@ -27,6 +27,10 @@ where site-geojson is the path to the geojson file which defines your site of in
 The downloader will create a site-specific data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
 You will need to use this site-specific root data directory in later steps.
 
+After running, your 
+
+```
+
 Example:
 
 > Suppose you set `ROOT_DATA_DIR = '/WorldPeatlands_outputs/'` in your `settings.py`.
