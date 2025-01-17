@@ -22,7 +22,7 @@ Navigate to your code directory and run
 python -m WorldPeatland.code.download_modis <site-geojson>
 ```
 
-where site-geojson is the path to the geojson file which defines your site of interest.
+where `site-geojson` is the path to the geojson file which defines your site of interest.
 
 The downloader will create a site-specific data directory inside the `ROOT_DATA_DIR` that you define in your `settings.py` file.
 You will need to use this site-specific root data directory in later steps.
