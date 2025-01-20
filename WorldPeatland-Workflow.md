@@ -34,7 +34,7 @@ After running, your `ROOT_DATA_DIR` should have the following structure
 │   ├── MODIS
 │   │   ├── <product>
 │   │   │   └── <tile>
-│   │   │       ├── <symlink to raw_tiles>
+│   │   │       ├── <symlink>.hdf
 │   │   │       └── ...
 │   │   └── ...
 │   └── <site>_config.yml
@@ -51,9 +51,7 @@ The file `<site>_config.yml` is the site specific config, generated from the tem
 
 We store the modis data in `raw_tiles` directory so that it can be shared across multiple sites.
 
----
-
-4. Create time series
+### 3. Create time series
 
 This step will create the time series for all the datasets downloaded:
 
@@ -62,6 +60,22 @@ python -m WorldPeatland.code.ts_generator_wp <path-to-site-data> <site-geojson>
 ```
 
 where `<path-to-site-data>` is the path `ROOT_DATA_DIR/<site>`
+
+This will extract each variable from the MODIS data products and build a datacube (virtual raster dataset), adding directories to `ROOT_DATA_DIR`:
+
+```
+├── <site>
+│   ├── MODIS
+│   │   ├── <product>
+│   │   │   └── <tile>
+│   │   │       ├── <variable>
+│   │   │       │   ├── <variable>.vrt
+│   │   │       │   ├── <first>.tif
+│   │   │       │   ├── <second>.tif
+│   │   │       │   ├── ...
+```
+
+---
 
 5. Apply QA settings
 
