@@ -58,8 +58,10 @@ We store the modis data in `raw_tiles` directory so that it can be shared across
 This step will create the time series for all the datasets downloaded:
 
 ```bash
-python -m ts_generator_wp [site specific root data directory] [path to site specific geojson]
+python -m WorldPeatland.code.ts_generator_wp <path-to-site-data> <site-geojson>
 ```
+
+where `<path-to-site-data>` is the path `ROOT_DATA_DIR/<site>`
 
 5. Apply QA settings
 
