@@ -116,16 +116,28 @@ This step will add an additional file to the `interpolated/` directories.
 │   │   │               └── <file>.<smooth>.tif
 ```
 
----
+### 6. Descaling and/or detrending
 
-7. Descaling and/or detrending
-
-This script will descale the data and if you add argument false: the data will not be detrended
-if you input a True the data will be detrended meaning seasonal trends will be remove. 
+This script will descale the data, with the second argument removing seasonal trends.
 
 ```bash
-python pixel_ts.py [site specific root data directory] False 
+python -m WorldPeatland.code.pixel_ts <path-to-site-data> False 
 ```
+
+This step will add an additional file to the `interpolated/` directories.
+
+```
+├── <site>
+│   ├── MODIS
+│   │   ├── <product>
+│   │   │   └── <tile>
+│   │   │       └── <variable>
+│   │   │           └── interpolated
+│   │   │               ├── <file>.tif
+│   │   │               ├── <file>.<smooth>.tif
+│   │   │               └── <file>.<smooth>.<descaled>.tif
+
+### Finished
 
 And now you should have a geotiff file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
 
