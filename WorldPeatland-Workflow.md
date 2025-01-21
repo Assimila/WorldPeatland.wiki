@@ -83,7 +83,7 @@ For a first run you can use the default QA settings. But if you think a lot of d
 python -m WorldPeatland.code.apply_qa <path-to-site-data> <path-to-qa-settings>
 ```
 
-where `<path-to-site-data>` is the path `ROOT_DATA_DIR/<site>` and `<path-to-qa-settings>` might be `WorldPeatland/QA_settings` to use the default QA settings.
+where `<path-to-qa-settings>` is a directory, and might be `WorldPeatland/QA_settings` to use the default QA settings.
 
 This step will add `interpolated/` directories to `ROOT_DATA_DIR`:
 
@@ -97,13 +97,26 @@ This step will add `interpolated/` directories to `ROOT_DATA_DIR`:
 │   │   │               └── <single-file>.tif
 ```
 
----
-
-6. Smoothing 
+### 5. Smoothing 
 
 ```bash
-python smoothing.py [site specific root data directory]
+python -m WorldPeatland.code.smoothing <path-to-site-data>
 ```
+
+This step will add an additional file to the `interpolated/` directories.
+
+```
+├── <site>
+│   ├── MODIS
+│   │   ├── <product>
+│   │   │   └── <tile>
+│   │   │       └── <variable>
+│   │   │           └── interpolated
+│   │   │               ├── <file>.tif
+│   │   │               └── <file>.<interpolated>.tif
+```
+
+---
 
 7. Descaling and/or detrending
 
