@@ -138,6 +138,8 @@ This step will add an additional file to the `interpolated/` directories.
 │   │   │               └── <file>.<smooth>.<descaled>.tif
 ```
 
+The final outputs are placed in `ROOT_DATA_DIR/<site>/MODIS/timeSeries/` for convenience.
+
 ### Finished
 
 And now you should have a geotiff file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
