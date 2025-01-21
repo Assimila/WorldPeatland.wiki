@@ -113,7 +113,7 @@ This step will add an additional file to the `interpolated/` directories.
 │   │   │       └── <variable>
 │   │   │           └── interpolated
 │   │   │               ├── <file>.tif
-│   │   │               └── <file>.<interpolated>.tif
+│   │   │               └── <file>.<smooth>.tif
 ```
 
 ---
