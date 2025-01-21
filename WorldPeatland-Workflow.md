@@ -75,15 +75,18 @@ This will extract each variable from the MODIS data products and build a datacub
 │   │   │       │   ├── ...
 ```
 
----
+### 4. Apply QA settings
 
-5. Apply QA settings
-
-For a first run you can run the default QA settings. But if you think a lot of data is missing or the default QA setting is too strict then you can refer to how to change QA settings in the [git wiki ](./Change-MODIS-QA-settings).
+For a first run you can run the default QA settings. But if you think a lot of data is missing or the default QA setting is too strict then you can refer to how to change QA settings in the [git wiki](./Change-MODIS-QA-settings).
 
 ```bash
-python apply_qa.py [site specific root data directory] [/WorldPeatland/QA_settings]
+python -m WorldPeatland.code.apply_qa <path-to-site-data> <path-to-qa-settings>
 ```
+
+where `<path-to-site-data>` is the path `ROOT_DATA_DIR/<site>` and `<path-to-qa-settings>` might be `WorldPeatland/QA_settings` to use the defaults.
+
+---
+
 6. Smoothing 
 
 ```bash
