@@ -136,6 +136,7 @@ This step will add an additional file to the `interpolated/` directories.
 │   │   │               ├── <file>.tif
 │   │   │               ├── <file>.<smooth>.tif
 │   │   │               └── <file>.<smooth>.<descaled>.tif
+```
 
 ### Finished
 
