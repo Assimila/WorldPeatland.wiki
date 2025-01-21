@@ -83,7 +83,7 @@ For a first run you can use the default QA settings. But if you think a lot of d
 python -m WorldPeatland.code.apply_qa <path-to-site-data> <path-to-qa-settings>
 ```
 
-where `<path-to-site-data>` is the path `ROOT_DATA_DIR/<site>` and `<path-to-qa-settings>` might be `WorldPeatland/QA_settings` to use the defaults.
+where `<path-to-site-data>` is the path `ROOT_DATA_DIR/<site>` and `<path-to-qa-settings>` might be `WorldPeatland/QA_settings` to use the default QA settings.
 
 ---
 
