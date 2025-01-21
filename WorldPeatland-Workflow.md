@@ -85,6 +85,18 @@ python -m WorldPeatland.code.apply_qa <path-to-site-data> <path-to-qa-settings>
 
 where `<path-to-site-data>` is the path `ROOT_DATA_DIR/<site>` and `<path-to-qa-settings>` might be `WorldPeatland/QA_settings` to use the default QA settings.
 
+This step will add `interpolated/` directories to `ROOT_DATA_DIR`:
+
+```
+├── <site>
+│   ├── MODIS
+│   │   ├── <product>
+│   │   │   └── <tile>
+│   │   │       └── <variable>
+│   │   │           └── interpolated
+│   │   │               └── <single-file>.tif
+```
+
 ---
 
 6. Smoothing 
