@@ -4,6 +4,10 @@ If you've arrived here, it means you want to create BioGeoPhysical vegetation pa
 
 ## Prerequisites
 
+We assume that you are comfortable working in the Linux operating system and using the command line. We also assume some experience with [git](https://git-scm.com/) version control, the [Python](https://www.python.org/) programming language, [GeoJSON](https://geojson.org/), [GeoTIFF](https://www.ogc.org/publications/standard/geotiff/), and a familiarity with earth observation and data processing.
+
+Before getting started you should make sure that you have:
+
 1. A virtual machine running on Creodias, to access the EODATA archive
     * anaconda or miniconda installed
 2. Earth Data account 
