@@ -146,11 +146,41 @@ And now you should have a geotiff file for each data products for BGPV params cl
 
 ***
 
-## Sentinel workflow
+# High Resolution - Sentinel workflow
 
-### 1. Downloaders:
+Follow these steps to download and process the Sentinel based vegetation products. The Sentinel data process is split into two, one for Sentinel-2 and another one for Sentinel-1.
 
- - Google Earth Engine
- - Creodias 
+## Sentinel-2
+
+The Sentinel-2 surface reflectance bands are used to generate biogeophysical data products—**LAI (Leaf Area Index), FAPAR (Fraction of Absorbed Photosynthetically Active Radiation), FCover (Fraction of Green Vegetation Cover), and Cab (Leaf Chlorophyll Content A and B)**—through a deep neural network model called **MLEONN**. The Sentinel-2 data will be retrieve for year 2017 onwards only (No data available before 2017).
+
+#### **1. Retrieving Sentinel-2 BOA**  
+Sentinel-2 BOA (Bottom of Atmosphere) bands can be obtained through the **[creodias](https://creodias.eu/)** platform. The provided code retrieves the specified Sentinel-2 bands for the dates defined in the configuration file from Creodias.  
+
+⚠ **Note:** This retrieval process is specific to Creodias and may not work on other platforms. However, you can simulate the process on a virtual machine with the same storage system as Creodias.  
+
+```bash
+python -m WorldPeatland.code.creodias_boa_retrieval <path-to-site-data> <site-json>
+```
+
+#### **2. Create cloud probability**
+
+This step will retrieve the Sentinel-2 TOA (Top of Atmosphere) bands to create the cloud probability (cprob) layer. 
+
+```bash
+python -m WorldPeatland.code.creodias_mosaic_acm <path-to-site-data> <site-json>
+```
+
+#### **3. MLEONN product generation**
+
+This step apply the cloud mask layer, and generate the MLEONN biogeophysical products. You will get at the end of this step monthly geotif files for each of the 4 biogeophysical parameters (LAI, fapar, fcover and cab) already cloud masked. 
+
+```bash
+python -m WorldPeatland.code.s2_pre_processing <path-to-site-data>
+```
+
+## Sentinel-1
+
+For this step you will need an active Google Earth Engine account and bucket to retrieve Sentinel-1 datasets. 
 
 
