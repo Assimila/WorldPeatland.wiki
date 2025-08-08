@@ -140,6 +140,29 @@ This step will add an additional file to the `interpolated/` directories.
 
 The final outputs are placed in `ROOT_DATA_DIR/<site>/MODIS/timeSeries/` for convenience.
 
+### 7. Generating uncertainties for all bio-geophysical parameters
+
+In the `WorldPeatland/code` directory there are two files to generate the uncertainties associated with each bio-geophysical parameter:
+- qa_weigthing_lai.py
+  - Generates the uncertainties for the LAI/FAPAR MODIS products.
+  - `python qa_weigthing_lai.py <site_name>` e.g. `python qa_weigthing_lai.py Degero` will generate the following files in the corresponding `time_series` directory:
+
+    `MCD15A3H.061._Fpar_500m.linear.smoothn.1.5_qa_weighted_std_dev.tif`
+
+    `MCD15A3H.061._Lai_500m.linear.smoothn.1.5_qa_weighted_std_dev.tif`
+
+- qa_weigthing_bpp.py
+  - Generates the uncertainties for the MODIS LST day/night, albedo and EVI data products.
+  - `python qa_weigthing_bpp.py <site_name>` e.g. `python qa_weigthing_bpp.py Degero` will generate the following files in the corresponding `time_series` directory:
+
+    `MCD43A3.061._Albedo_WSA_Band2.linear.smoothn.0.5_qa_weighted_std_dev.tif`
+
+    `MOD13A2.061._1_km_16_days_EVI.linear.smoothn.0.5_qa_weighted_std_dev.tif`
+
+    `MYD11A1.061._LST_Day_1km.linear.smoothn.0.5_qa_weighted_std_dev.tif`
+
+    `MYD11A1.061._LST_Night_1km.linear.smoothn.0.5_qa_weighted_std_dev.tif`
+
 ### Finished
 
 And now you should have a geotiff file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
