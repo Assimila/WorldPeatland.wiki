@@ -230,7 +230,7 @@ For this step you will need an active Google Earth Engine account and bucket to 
 
 #### **1. Download Sentinel 1 (S1-GRD) **
 
-You need to manually pick the relative orbit number of the your site, you can do that on the [[Google earth engine code editor](url)](https://code.earthengine.google.com/). For example, running on site called Degero: the relative orbit number picked is 58: `python -m download_sentinel_1 <geojson_path> <path-to-site-data> 58`
+You need to manually pick the relative orbit number of the your site, you can do that on the [[Google earth engine code editor](https://code.earthengine.google.com/)]. For example, running on site called Degero: the relative orbit number picked is 58: `python -m download_sentinel_1 <geojson_path> <path-to-site-data> 58`
 
 ```bash
 python -m download_sentinel_1 <geojson_path> <path-to-site-data> <orbit_no>
@@ -243,10 +243,10 @@ This script will create monthly geotifs under three directories: angle, VH, and 
 
 This step will calculate CPR, then smoothn the time series and create the detrended time series. 
 Inputs: 
-* <path-to-site-S1_GRD> : Put in the path to the S1_GRD directory created in step 1.
-* <orbit>:  ASCENDING or DESCENDING depending on the relative orbit number you picked.
-* <orbit_no>:  the relative orbit numebr you picked in step 1.
-* <period>: Depending on where the site is in the world you might get different temporal resolution, thus the period used to detrend the time series will vary depending on the number of observations per year for the specific site.
+  - <path-to-site-S1_GRD> : Put in the path to the S1_GRD directory created in step 1.
+  - <orbit>:  ASCENDING or DESCENDING depending on the relative orbit number you picked.
+  - <orbit_no>:  the relative orbit numebr you picked in step 1.
+  - <period>: Depending on where the site is in the world you might get different temporal resolution, thus the period used to detrend the time series will vary depending on the number of observations per year for the specific site.
 
 ```bash<orbit_no>
 python -m WorldPeatland.code.s1_pre_processing <path-to-site-S1_GRD> <orbit> <orbit_no> <period>
@@ -258,4 +258,5 @@ python -m WorldPeatland.code.s1_pre_processing <path-to-site-S1_GRD> <orbit> <or
     `cross_ratio_ASCENDING_58_utm_smoothn.tif`
 
     `cross_ratio_ASCENDING_58_utm_smoothn_detrended.tif`
+
 
