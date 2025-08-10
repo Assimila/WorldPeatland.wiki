@@ -188,7 +188,7 @@ python -m WorldPeatland.code.creodias_boa_retrieval <path-to-site-data> <site-js
 
 #### **2. Create cloud probability**
 
-This step will retrieve the Sentinel-2 TOA (Top of Atmosphere) bands to create the cloud probability (cprob) layer. 
+This step is optional if you'd like to create your own cloud and cloud shadow mask. Step 3 is using the SCL band to create a mask. This step will retrieve the Sentinel-2 TOA (Top of Atmosphere) bands to create the cloud probability (cprob) layer. 
 
 ```bash
 python -m WorldPeatland.code.creodias_mosaic_acm <path-to-site-data> <site-json>
@@ -196,14 +196,66 @@ python -m WorldPeatland.code.creodias_mosaic_acm <path-to-site-data> <site-json>
 
 #### **3. MLEONN product generation**
 
-This step apply the cloud mask layer, and generate the MLEONN biogeophysical products. You will get at the end of this step monthly geotif files for each of the 4 biogeophysical parameters (LAI, fapar, fcover and cab) already cloud masked. 
+This step apply the cloud mask layer, and generate the MLEONN biogeophysical products. You will get at the end of this step monthly geotif files for each of the 4 biogeophysical parameters (LAI, fapar, fcover and cab) already cloud masked. It will generate monthly optimized Geotif for each biogeophysical parameters and the mask layer created in this directory `{path-to-site-data} + Sentinel/MSIL2A/datacube/MLEONN/` 
 
 ```bash
 python -m WorldPeatland.code.s2_pre_processing <path-to-site-data>
+```
+
+#### **4. MLEONN product interpolation and smoothing**
+
+This step will apply a linear interpolation then a smoothing with a smoothing factor of 1.5 to the LAI MLEONN time series. It will also apply a detrending with a window period of 182. It will generate the following files in the corresponding `{path-to-site-data} + Sentinel/MSIL2A/datacube/MLEONN/lai/interpolated` directory:
+
+    `lai.linear.smoothn1.5.tif`
+
+    `lai.linear.smoothn1.5.detrended.182.tif`
+
+```bash
+python -m WorldPeatland.code.sentinel_interp_smooth <path-to-site-data>
+```
+
+#### **5. LAI MLEONN uncertainties**
+
+- qa_weigthing_MLEONN.py
+  - Generates the uncertainties for the LAI MLEONN, tif named :  `lai.linear.smoothn1.5_qa_weighted_std_dev.tif`,  in this directory: `{path-to-site-data} + Sentinel/MSIL2A/datacube/MLEONN/lai/interpolated` 
+
+```bash
+python -m WorldPeatland.code.qa_weigthing_MLEONN <site_name>
 ```
 
 ## Sentinel-1
 
 For this step you will need an active Google Earth Engine account and bucket to retrieve Sentinel-1 datasets. 
 
+
+#### **1. Download Sentinel 1 (S1-GRD) **
+
+You need to manually pick the relative orbit number of the your site, you can do that on the [[Google earth engine code editor](url)](https://code.earthengine.google.com/). For example, running on site called Degero: the relative orbit number picked is 58: `python -m download_sentinel_1 <geojson_path> <path-to-site-data> 58`
+
+```bash
+python -m download_sentinel_1 <geojson_path> <path-to-site-data> <orbit_no>
+```
+
+This script will create monthly geotifs under three directories: angle, VH, and VV in the following directory: `{path-to-site-data} + Sentinel/datacube/S1_GRD/`
+
+
+#### **2. Calculate the Cross Polarisation Ratio (CPR) **
+
+This step will calculate CPR, then smoothn the time series and create the detrended time series. 
+Inputs: 
+* <path-to-site-S1_GRD> : Put in the path to the S1_GRD directory created in step 1.
+* <orbit>:  ASCENDING or DESCENDING depending on the relative orbit number you picked.
+* <orbit_no>:  the relative orbit numebr you picked in step 1.
+* <period>: Depending on where the site is in the world you might get different temporal resolution, thus the period used to detrend the time series will vary depending on the number of observations per year for the specific site.
+
+```bash<orbit_no>
+python -m WorldPeatland.code.s1_pre_processing <path-to-site-S1_GRD> <orbit> <orbit_no> <period>
+```
+  - Generates the smoothed and detrended time series for the CPR.
+  - outputs of this script are saved in the corresponding timeSeries directory:  `{path-to-site-S1_GRD} + CrossRatio_{orbit}/timeSeries/
+  - e.g. `python m WorldPeatland.code.s1_pre_processing /Degero/Sentinel/datacube/S1_GRD ASCENDING 58 45` will generate the following files in the corresponding `time_series` directory:
+
+    `cross_ratio_ASCENDING_58_utm_smoothn.tif`
+
+    `cross_ratio_ASCENDING_58_utm_smoothn_detrended.tif`
 
