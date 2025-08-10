@@ -243,12 +243,12 @@ This script will create monthly geotifs under three directories: angle, VH, and 
 
 This step will calculate CPR, then smoothn the time series and create the detrended time series. 
 Inputs: 
-  - <path-to-site-S1_GRD> : Put in the path to the S1_GRD directory created in step 1.
-  - <orbit>:  ASCENDING or DESCENDING depending on the relative orbit number you picked.
-  - <orbit_no>:  the relative orbit numebr you picked in step 1.
-  - <period>: Depending on where the site is in the world you might get different temporal resolution, thus the period used to detrend the time series will vary depending on the number of observations per year for the specific site.
+  - path-to-site-S1_GRD: Put in the path to the S1_GRD directory created in step 1.
+  - orbit:  ASCENDING or DESCENDING depending on the relative orbit number you picked.
+  - orbit_no:  the relative orbit numebr you picked in step 1.
+  - period: Depending on where the site is in the world you might get different temporal resolution, thus the period used to detrend the time series will vary depending on the number of observations per year for the specific site.
 
-```bash<orbit_no>
+```bash
 python -m WorldPeatland.code.s1_pre_processing <path-to-site-S1_GRD> <orbit> <orbit_no> <period>
 ```
   - Generates the smoothed and detrended time series for the CPR.
@@ -260,3 +260,14 @@ python -m WorldPeatland.code.s1_pre_processing <path-to-site-S1_GRD> <orbit> <or
     `cross_ratio_ASCENDING_58_utm_smoothn_detrended.tif`
 
 
+#### **3. Calculate CPR statistics + uncertainties **
+
+```bash
+python -m WorldPeatland.code.cr_calc_anomalies <cross_ratio_timeseries_path> 
+```
+  - Generates the climatologie mean, standard deviation and anomalies of the CPR time series generated in step 2.
+  - outputs of this script are saved in the corresponding timeSeries directory:  `{path-to-site-S1_GRD} + CrossRatio_{orbit}/timeSeries/stats.
+  - This script will generate these files for the Degero example in step 2:
+    `cross_ratio_ASCENDING_58_utm_smoothn_climatology_mean.tif`
+    `cross_ratio_ASCENDING_58_utm_smoothn_anomalies.tif`
+    `cross_ratio_ASCENDING_58_utm_smoothn_climatology_std.tif`
