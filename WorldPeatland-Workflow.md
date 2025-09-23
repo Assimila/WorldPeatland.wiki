@@ -163,6 +163,15 @@ In the `WorldPeatland/code` directory there are two files to generate the uncert
 
     `MYD11A1.061._LST_Night_1km.linear.smoothn.0.5_qa_weighted_std_dev.tif`
 
+### 8. LST diurnal
+
+In the `WorldPeatland/code` directory this a Jupyter notebook `LST_diurnal`. Put the name of the site and run the notebook. This will create the LST diurnal, and the anomalies. output tiffs:
+
+`MYD11A1.061._LST_Diurnal_1km.linear.smoothn.0.5.descaled.tif`
+`MYD11A1.061._LST_Diurnal_1km.linear.smoothn.0.5.descaled.detrended.tif`
+`MYD11A1.061._LST_Diurnal_1km.linear.smoothn.0.5_std_dev.tif`
+
+
 ### Finished
 
 And now you should have a geotiff file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
