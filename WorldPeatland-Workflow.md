@@ -172,6 +172,9 @@ In the `WorldPeatland/code` directory this a Jupyter notebook `LST_diurnal`. Put
 `MYD11A1.061._LST_Diurnal_1km.linear.smoothn.0.5_std_dev.tif`
 
 
+A similar way but through a script instead of a jupyter notebook `LST_diurnal.py`, 
+`python LST_diurnal.py <site_name>` will create the same output, run this in the command line 
+
 ### Finished
 
 And now you should have a geotiff file for each data products for BGPV params cleaned and descaled in the form of a timeseries over the time period indicated in the config file. 
